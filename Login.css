@@ -1,0 +1,14 @@
+import { useState } from "react";
+import IniciarSesion from "./Login";
+import Registro from "./Register";
+import "./styles.css";
+
+export default function App() {
+  const [pantalla, establecerPantalla] = useState("login");
+
+  return pantalla === "login" ? (
+    <IniciarSesion irARegistro={() => establecerPantalla("registro")} />
+  ) : (
+    <Registro irALogin={() => establecerPantalla("login")} />
+  );
+}

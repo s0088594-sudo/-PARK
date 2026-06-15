@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Diseño dividido 50/50 */
+.contenedor {
+  min-height: 100vh;
+  display: flex;
+  width: 100%;
+}
+
+/* Panel izquierdo: marca */
+.panel-marca {
+  flex: 1;
+  background-color: #333333;
+  background-image: radial-gradient(
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(0, 0, 0, 0.4) 1px, transparent 1px);
+  background-size: 12px 12px, 12px 12px;
+  background-position: 0 0, 6px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contenido-marca {
+  text-align: center;
+}
+
+/* Tu logo real */
+.logo-park {
+  width: 320px;
+  max-width: 80%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 18px rgba(255, 196, 0, 0.35));
+}
+
+.lema {
+  margin-top: 1rem;
+  color: #ffffff;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  opacity: 0.85;
+}
+
+/* Panel derecho: formulario */
+.panel-formulario {
+  flex: 1;
+  background-color: #dcb60b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.tarjeta-formulario {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo {
+  color: #0047ab;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.etiqueta-campo {
+  color: #0047ab;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.5px;
+}
+
+.grupo-entrada {
+  display: flex;
+  align-items: center;
+  background-color: #fffceb;
+  border: 1.5px solid #555;
+  border-radius: 8px;
+  padding: 0 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.grupo-entrada.grupo-activo {
+  border: 2px solid #4caf50;
+}
+
+.icono-entrada {
+  display: flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+
+.grupo-entrada input,
+.grupo-entrada select {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.7rem 0;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+.boton-mostrar {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: #555;
+  white-space: nowrap;
+}
+
+.opciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.recordar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #0047ab;
+  cursor: pointer;
+}
+
+.enlace-azul {
+  color: #0047ab;
+  text-decoration: none;
+  font-weight: 600;
+}
+.enlace-azul:hover {
+  text-decoration: underline;
+}
+
+.boton-ingresar {
+  background-color: #0056d2;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  border: 2px solid #ff9500;
+  border-radius: 8px;
+  padding: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+}
+.boton-ingresar:hover {
+  background-color: #0047ab;
+}
+.boton-ingresar:active {
+  transform: scale(0.98);
+}
+
+.texto-inferior {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: #0047ab;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .contenedor {
+    flex-direction: column-reverse;
+  }
+  .panel-marca,
+  .panel-formulario {
+    flex: none;
+    width: 100%;
+  }
+  .panel-marca {
+    padding: 2.5rem 1rem;
+  }
+  .logo-park {
+    width: 240px;
+  }
+}

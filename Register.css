@@ -1,0 +1,107 @@
+import { useState } from "react";
+import "./Login.css";
+
+function LogoPark() {
+  return <img src="/logo-park.png" alt="Logo de ¡PARK" className="logo-park" />;
+}
+
+function IconoUsuario() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        fill="#0047AB"
+        d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"
+      />
+    </svg>
+  );
+}
+
+function IconoCandado() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        fill="#0047AB"
+        d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7zm3 11a2 2 0 1 1 2-2 2 2 0 0 1-2 2z"
+      />
+    </svg>
+  );
+}
+
+export default function IniciarSesion({ irARegistro }) {
+  const [usuario, establecerUsuario] = useState("iPARK@ipark.com");
+  const [contrasena, establecerContrasena] = useState("123456");
+  const [recordar, establecerRecordar] = useState(true);
+
+  const manejarEnvio = (evento) => {
+    evento.preventDefault();
+    alert(`Iniciando sesión como: ${usuario}`);
+  };
+
+  return (
+    <div className="contenedor">
+      <section className="panel-marca">
+        <div className="contenido-marca">
+          <LogoPark />
+          <p className="lema"></p>
+        </div>
+      </section>
+
+      <section className="panel-formulario">
+        <form className="tarjeta-formulario" onSubmit={manejarEnvio}>
+          <h1 className="titulo">INICIAR SESIÓN</h1>
+
+          <label className="etiqueta-campo">USUARIO</label>
+          <div className="grupo-entrada grupo-activo">
+            <span className="icono-entrada">
+              <IconoUsuario />
+            </span>
+            <input
+              type="email"
+              value={usuario}
+              onChange={(evento) => establecerUsuario(evento.target.value)}
+              placeholder="admin@ipark.com"
+            />
+          </div>
+
+          <label className="etiqueta-campo">CONTRASEÑA</label>
+          <div className="grupo-entrada">
+            <span className="icono-entrada">
+              <IconoCandado />
+            </span>
+            <input
+              type="password"
+              value={contrasena}
+              onChange={(evento) => establecerContrasena(evento.target.value)}
+              placeholder="••••••••"
+            />
+          </div>
+
+          <div className="opciones">
+            <label className="recordar">
+              <input
+                type="checkbox"
+                checked={recordar}
+                onChange={(evento) => establecerRecordar(evento.target.checked)}
+              />
+              Recordar sesión
+            </label>
+            <a href="#" className="enlace-azul">
+              ¿Olvidaste tu contraseña?
+            </a>
+          </div>
+
+          <button type="submit" className="boton-ingresar">
+            INGRESAR
+          </button>
+
+          <p className="texto-inferior">
+            ¿No tienes cuenta?{" "}
+            <a href="#" className="enlace-azul" onClick={irARegistro}>
+              Crea una cuenta aqui
+            </a>
+          </p>
+        </form>
+      </section>
+    </div>
+  );
+}
